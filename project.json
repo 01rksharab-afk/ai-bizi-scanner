@@ -1,0 +1,26 @@
+{
+  "overview": "Ai Bizi Scanner is an AI-powered business card and document scanning app. It uses phone number login with OTP verification, supports full profile registration, enforces subscription scan limits, and detects duplicate contacts with options to save or delete them.",
+  "features": [
+    "Phone number login with SMS or email OTP verification",
+    "Full profile registration after phone login",
+    "Profile view and edit settings page",
+    "Free plan limited to 25 card scans",
+    "Duplicate detection screen with save copy or delete options",
+    "AI OCR card scanning (front/back)",
+    "Document upload (photo, PDF, doc)",
+    "Smart search, custom tags, team sharing",
+    "Export contacts (VCF, CSV, Excel, JSON)",
+    "Offline scan queue with auto-upload"
+  ],
+  "category": "productivity",
+  "tags": [
+    "card-scanner",
+    "ocr",
+    "contact-management",
+    "phone-auth",
+    "duplicate-detection",
+    "subscription",
+    "document-scanner"
+  ],
+  "last_updated": "2026-04-14T13:50:20.747Z"
+}

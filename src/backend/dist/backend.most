@@ -1,0 +1,240 @@
+// Version: 3.0.0
+type Address__27283803 =
+  {city : Text; country : Text; state : Text; street : Text; zip : Text};
+type Contact__1066054361 =
+  {
+    var address : Address__27283803;
+    var cardImageUrl : Text;
+    var companyName : Text;
+    createdAt : Int;
+    var customFields : [(Text, Text)];
+    var emails : [Text];
+    var extractedConfidence : Nat;
+    var fax : Text;
+    id : Text;
+    var jobTitle : Text;
+    var name : Text;
+    var notes : Text;
+    ownerId : Principal;
+    var phones : [Text];
+    var socialMedia : SocialMedia__1014352294;
+    var tags : [Text];
+    var updatedAt : Int;
+    var website : Text
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DuplicateGroup__30289721 =
+  {
+    duplicateIds : [Text];
+    var folderId : ?Text;
+    primaryId : Text;
+    similarityScore : Float;
+    var status : DuplicateStatus__793470844
+  };
+type DuplicateStatus__793470844 = {#deleted; #merged; #pending; #saved};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OTPMethod__360876922 = {#email; #sms};
+type OTPRecord__224688370 =
+  {
+    expiresAt : Int;
+    method : OTPMethod__360876922;
+    otpCode : Text;
+    phone : Text
+  };
+type OldAddress__1053488244 =
+  {city : Text; country : Text; state : Text; street : Text; zip : Text};
+type OldContact__79744450 =
+  {
+    var address : OldAddress__1053488244;
+    var cardImageUrl : Text;
+    var companyName : Text;
+    createdAt : Int;
+    var customFields : [(Text, Text)];
+    var emails : [Text];
+    var extractedConfidence : Nat;
+    var fax : Text;
+    id : Text;
+    var jobTitle : Text;
+    var name : Text;
+    ownerId : Principal;
+    var phones : [Text];
+    var socialMedia : OldSocialMedia__400519974;
+    var tags : [Text];
+    var updatedAt : Int;
+    var website : Text
+  };
+type OldDuplicateGroup__650448258 =
+  {
+    duplicateIds : [Text];
+    primaryId : Text;
+    similarityScore : Float;
+    var status : OldDuplicateStatus__561233544
+  };
+type OldDuplicateStatus__561233544 = {#deleted; #merged; #pending; #saved};
+type OldOTPMethod__984996964 = {#email; #sms};
+type OldOTPRecord__428625724 =
+  {
+    expiresAt : Int;
+    method : OldOTPMethod__984996964;
+    otpCode : Text;
+    phone : Text
+  };
+type OldShareStatus__414778669 = {#accepted; #declined; #pending};
+type OldSharedContact__174656475 =
+  {
+    contactId : Text;
+    id : Text;
+    permission : Text;
+    sharedAt : Int;
+    sharedBy : Principal;
+    var sharedWithEmail : Text;
+    var status : OldShareStatus__414778669
+  };
+type OldSocialMedia__400519974 =
+  {
+    facebook : Text;
+    instagram : Text;
+    linkedin : Text;
+    other : Text;
+    twitter : Text
+  };
+type OldSubscriptionTier__962298809 = {#enterprise; #free; #pro; #starter};
+type OldTag__389268949 =
+  {var color : Text; id : Text; var name : Text; ownerId : Principal};
+type OldUserProfile__416069324 =
+  {
+    var bio : ?Text;
+    var company : ?Text;
+    createdAt : Int;
+    var email : ?Text;
+    var fullName : Text;
+    id : Principal;
+    var jobTitle : ?Text;
+    phone : Text;
+    var photoUrl : ?Text;
+    var scanCount : Nat;
+    var subscriptionTier : OldSubscriptionTier__962298809;
+    var updatedAt : Int
+  };
+type ShareStatus__684874416 = {#accepted; #declined; #pending};
+type SharedContact__925133522 =
+  {
+    contactId : Text;
+    id : Text;
+    permission : Text;
+    sharedAt : Int;
+    sharedBy : Principal;
+    var sharedWithEmail : Text;
+    var status : ShareStatus__684874416
+  };
+type SocialMedia__1014352294 =
+  {
+    facebook : Text;
+    instagram : Text;
+    linkedin : Text;
+    other : Text;
+    twitter : Text
+  };
+type SubscriptionTier__1002661542 = {#enterprise; #free; #pro; #starter};
+type Tag__640892204 =
+  {var color : Text; id : Text; var name : Text; ownerId : Principal};
+type UserProfile__277265826 =
+  {
+    var bio : ?Text;
+    var company : ?Text;
+    createdAt : Int;
+    var email : ?Text;
+    var fullName : Text;
+    id : Principal;
+    var jobTitle : ?Text;
+    phone : Text;
+    var photoUrl : ?Text;
+    var scanCount : Nat;
+    var subscriptionTier : SubscriptionTier__1002661542;
+    var updatedAt : Int
+  };
+type UserRole__1054455867 = {#admin; #guest; #user};
+actor ({
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable var contactIdCounter : Nat;
+  in contacts : List__415060402<OldContact__79744450>;
+  stable var dupIdCounter : Nat;
+  in duplicateGroups : List__415060402<OldDuplicateGroup__650448258>;
+  in otpRecords : Map__605269027<Text, OldOTPRecord__428625724>;
+  stable otpTtlNs : Int;
+  in profiles : Map__605269027<Principal, OldUserProfile__416069324>;
+  stable var shareIdCounter : Nat;
+  in shares : List__415060402<OldSharedContact__174656475>;
+  stable var tagIdCounter : Nat;
+  in tags : List__415060402<OldTag__389268949>;
+  in verifiedPhones : Map__605269027<Principal, Text>
+}, {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable var contactIdCounter : Nat;
+  stable contacts :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Contact__1066054361]];
+      var elementIndex : Nat__490723111
+    };
+  stable var dupIdCounter : Nat;
+  stable duplicateGroups :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?DuplicateGroup__30289721]];
+      var elementIndex : Nat__490723111
+    };
+  stable otpRecords :
+    {
+      var root : Node__46230540<Text, OTPRecord__224688370>;
+      var size : Nat__490723111
+    };
+  stable otpTtlNs : Int;
+  stable profiles :
+    {
+      var root : Node__46230540<Principal, UserProfile__277265826>;
+      var size : Nat__490723111
+    };
+  stable var shareIdCounter : Nat;
+  stable shares :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SharedContact__925133522]];
+      var elementIndex : Nat__490723111
+    };
+  stable var tagIdCounter : Nat;
+  stable tags :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Tag__640892204]];
+      var elementIndex : Nat__490723111
+    };
+  stable verifiedPhones :
+    {var root : Node__46230540<Principal, Text>; var size : Nat__490723111}
+}) ;

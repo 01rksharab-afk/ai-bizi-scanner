@@ -1,0 +1,244 @@
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfileView = 
+ record {
+   bio: opt text;
+   company: opt text;
+   createdAt: int;
+   email: opt text;
+   fullName: text;
+   id: principal;
+   jobTitle: opt text;
+   phone: text;
+   photoUrl: opt text;
+   scanCount: nat;
+   subscriptionTier: SubscriptionTier;
+   updatedAt: int;
+ };
+type UserProfileInput = 
+ record {
+   bio: opt text;
+   company: opt text;
+   email: opt text;
+   fullName: text;
+   jobTitle: opt text;
+   photoUrl: opt text;
+ };
+type TagView = 
+ record {
+   color: text;
+   id: text;
+   name: text;
+   ownerId: principal;
+ };
+type SubscriptionTier = 
+ variant {
+   enterprise;
+   free;
+   pro;
+   starter;
+ };
+type SocialMedia = 
+ record {
+   facebook: text;
+   instagram: text;
+   linkedin: text;
+   other: text;
+   twitter: text;
+ };
+type SharedContactView = 
+ record {
+   contact: opt ContactView;
+   contactId: text;
+   id: text;
+   permission: text;
+   sharedAt: int;
+   sharedBy: principal;
+   sharedWithEmail: text;
+   status: ShareStatus;
+ };
+type ShareStatus = 
+ variant {
+   accepted;
+   declined;
+   pending;
+ };
+type ScanQuota = 
+ record {
+   limit: nat;
+   tier: SubscriptionTier;
+   used: nat;
+ };
+type OTPMethod = 
+ variant {
+   email;
+   sms;
+ };
+type ExtractedContact = 
+ record {
+   address: Address;
+   companyName: text;
+   confidence: nat;
+   customFields: vec record {
+                       text;
+                       text;
+                     };
+   emails: vec text;
+   fax: text;
+   jobTitle: text;
+   name: text;
+   phones: vec text;
+   rawText: text;
+   socialMedia: SocialMedia;
+   website: text;
+ };
+type DuplicateStatus = 
+ variant {
+   deleted;
+   merged;
+   pending;
+   saved;
+ };
+type DuplicateGroupView = 
+ record {
+   duplicateIds: vec text;
+   folderId: opt text;
+   primaryId: text;
+   similarityScore: float64;
+   status: DuplicateStatus;
+ };
+type DuplicateFolder = 
+ record {
+   count: nat;
+   id: text;
+   name: text;
+ };
+type ContactView = 
+ record {
+   address: Address;
+   cardImageUrl: text;
+   companyName: text;
+   createdAt: int;
+   customFields: vec record {
+                       text;
+                       text;
+                     };
+   emails: vec text;
+   extractedConfidence: nat;
+   fax: text;
+   id: text;
+   jobTitle: text;
+   name: text;
+   notes: text;
+   ownerId: principal;
+   phones: vec text;
+   socialMedia: SocialMedia;
+   tags: vec text;
+   updatedAt: int;
+   website: text;
+ };
+type ContactInput = 
+ record {
+   address: Address;
+   cardImageUrl: text;
+   companyName: text;
+   customFields: vec record {
+                       text;
+                       text;
+                     };
+   emails: vec text;
+   extractedConfidence: nat;
+   fax: text;
+   jobTitle: text;
+   name: text;
+   notes: text;
+   phones: vec text;
+   socialMedia: SocialMedia;
+   tags: vec text;
+   website: text;
+ };
+type Address = 
+ record {
+   city: text;
+   country: text;
+   state: text;
+   street: text;
+   zip: text;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  completeProfile: (input: UserProfileInput) -> (variant {
+                                                   err: text;
+                                                   ok;
+                                                 });
+  createContact: (input: ContactInput) -> (ContactView);
+  createTag: (name: text, color: text) -> (TagView);
+  deleteContact: (id: text) -> ();
+  deleteDuplicate: (duplicateId: text) -> (variant {
+                                             err: text;
+                                             ok;
+                                           });
+  deleteTag: (id: text) -> ();
+  detectDuplicates: () -> (variant {
+                             err: text;
+                             ok: vec DuplicateGroupView;
+                           });
+  getCallerUserRole: () -> (UserRole) query;
+  getContact: (id: text) -> (opt ContactView) query;
+  getContacts: () -> (vec ContactView) query;
+  getDuplicateFolders: () ->
+   (variant {
+      err: text;
+      ok: vec DuplicateFolder;
+    }) query;
+  getScanQuota: () -> (variant {
+                         err: text;
+                         ok: ScanQuota;
+                       }) query;
+  getSharedByMe: () -> (vec SharedContactView) query;
+  getSharedWithMe: () -> (vec SharedContactView) query;
+  getTag: (id: text) -> (opt TagView) query;
+  getTags: () -> (vec TagView) query;
+  getUserProfile: () -> (variant {
+                           err: text;
+                           ok: UserProfileView;
+                         }) query;
+  incrementScanCount: () -> (variant {
+                               err: text;
+                               ok;
+                             });
+  isCallerAdmin: () -> (bool) query;
+  processCardImage: (imageData: blob) ->
+   (variant {
+      err: text;
+      ok: ExtractedContact;
+    });
+  registerUser: (phone: text, otpMethod: OTPMethod) ->
+   (variant {
+      err: text;
+      ok: text;
+    });
+  respondToShare: (shareId: text, accept: bool) -> ();
+  revokeShare: (shareId: text) -> ();
+  saveDuplicateCopy: (duplicateId: text, folderId: opt text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  shareContact: (contactId: text, withEmail: text) -> (SharedContactView);
+  updateContact: (id: text, input: ContactInput) -> (ContactView);
+  updateTag: (id: text, name: text, color: text) -> (TagView);
+  updateUserProfile: (input: UserProfileInput) -> (variant {
+                                                     err: text;
+                                                     ok;
+                                                   });
+  verifyOTP: (phone: text, code: text) -> (variant {
+                                             err: text;
+                                             ok: bool;
+                                           });
+}
